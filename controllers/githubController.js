@@ -66,16 +66,23 @@ const analyzeProfile = async (req, res) => {
       });
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    if (error.message === "GitHub profile not found") {
+  return res.status(404).json({
+    success: false,
+    message: error.message,
+  });
+}
+
+res.status(500).json({
+  success: false,
+  message: "Internal server error",
+});
   }
 };
 
 
 const getAllProfiles = (req, res) => {
-  const sql = "SELECT * FROM profiles";
+  const sql = "SELECT * FROM profiles ORDER BY analyzed_at DESC";
 
   db.query(sql, (err, results) => {
     if (err) {
@@ -106,7 +113,6 @@ const getSingleProfile = (req, res) => {
       });
     }
 
-    // Profile not found
     if (results.length === 0) {
       return res.status(404).json({
         success: false,
