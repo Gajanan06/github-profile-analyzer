@@ -1,0 +1,72 @@
+{
+  "info": {
+    "_postman_id": "e33c9d3e-74bd-4add-bdb5-c58479420833",
+    "name": "GitHub Profile Analyzer API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54317617"
+  },
+  "item": [
+    {
+      "name": "POST analyze profile",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/github/gaearon",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "github",
+            "gaearon"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET all profiles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/profiles",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "profiles"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET single profile",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/profiles/Gajanan06",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "profiles",
+            "Gajanan06"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
